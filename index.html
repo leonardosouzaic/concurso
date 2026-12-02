@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2563eb"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232563eb%27/%3E%3C/svg%3E"><title>Plano de Estudos – Escriturário Guaratinguetá</title>
+<meta name="theme-color" content="#2563eb"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><title>Plano de Estudos – Escriturário Guaratinguetá</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#667085;--bd:#e3e6ea;--ac:#2563eb;--ok:#16a34a;--p:#dc2626;--m:#d97706;--e:#2563eb;--i:#7c3aed;--s:#0f766e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14171c;--card:#1d2127;--tx:#eceff3;--mu:#9aa4b2;--bd:#2f353d;--ac:#60a5fa;--ok:#4ade80;--p:#f87171;--m:#fbbf24;--e:#60a5fa;--i:#a78bfa;--s:#2dd4bf}}
@@ -53,52 +53,52 @@ var DOW=["dom","seg","ter","qua","qui","sex","sáb"];
 function fd(d){return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")}
 var days=[];
 for(var i=0;i<82;i++){var d=new Date(2026,11,2+i),w=i<5?0:1+Math.floor((i-5)/7),g=d.getDay(),b=[],sp=null,k=w;
-if(w==11&&g==6)sp="Simulado final (leve) + separar documentos";
-else if(w==11&&g==0)sp="PROVA – leve documento com foto e caneta preta";
-else if(g==0)sp="Simulado completo (40 questões) + corrigir e anotar erros";
-else if(g==1)b=[["P",T.P[w][0],2]];else if(g==4)b=[["P",T.P[w][1],2]];
-else if(g==2)b=[["M",T.M[w][0],2]];else if(g==5)b=[["M",T.M[w][1],2]];
-else if(g==3)b=[["E",T.E[w][0],2]];else if(g==6)b=[["E",T.E[w][1],1],["I",T.I[w],1]];
-days.push({id:"d"+i,date:d,w:w,g:g,b:b,sp:sp,simN:(g==0&&w<11)?w:(w==11&&g==6?11:-1)})}
+ if(w==11&&g==6)sp="Simulado final (leve) + separar documentos";
+ else if(w==11&&g==0)sp="PROVA – leve documento com foto e caneta preta";
+ else if(g==0)sp="Simulado completo (40 questões) + corrigir e anotar erros";
+ else if(g==1)b=[["P",T.P[w][0],2]];else if(g==4)b=[["P",T.P[w][1],2]];
+ else if(g==2)b=[["M",T.M[w][0],2]];else if(g==5)b=[["M",T.M[w][1],2]];
+ else if(g==3)b=[["E",T.E[w][0],2]];else if(g==6)b=[["E",T.E[w][1],1],["I",T.I[w],1]];
+ days.push({id:"d"+i,date:d,w:w,g:g,b:b,sp:sp,simN:(g==0&&w<11)?w:(w==11&&g==6?11:-1)})}
 var cur=0,today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 for(i=0;i<days.length;i++)if(days[i].date<=today)cur=days[i].w;
 function wkLabel(w){var a=days.filter(function(x){return x.w==w});return "Semana "+(w+1)+" de 12 · "+fd(a[0].date)+" a "+fd(a[a.length-1].date)}
 function renderPlano(){
-var h='<select id="ws">';for(var w=0;w<12;w++)h+='<option value="'+w+'"'+(w==cur?' selected':'')+'>'+wkLabel(w)+'</option>';h+='</select>';
-h+='<div class="hint">'+(cur>=8?'Fase final: mais questões (1h15), menos teoria (45 min).':'Regra: 1h de teoria + 1h de questões em cada dia. Meta de acerto: 70% ou mais.')+'</div>';
-days.filter(function(x){return x.w==cur}).forEach(function(x){
-var q=S.q[x.id]||["",""],dn=S.d[x.id],ist=x.date.getTime()==today.getTime();
-h+='<div class="card day'+(dn?' done':'')+(ist?' today':'')+'"><input type="checkbox" data-d="'+x.id+'"'+(dn?' checked':'')+'><div style="flex:1"><div class="dt">'+DOW[x.g]+' '+fd(x.date)+(ist?' · HOJE':'')+'</div>';
-if(x.sp)h+='<div class="blk"><span class="tag" style="background:var(--s)">'+(x.g==0&&x.w==11?'PROVA':'SIMULADO')+'</span>'+x.sp+(x.simN>=0?'<div class="tip">Registre a nota na aba Simulados.</div>':'')+'</div>';
-else{x.b.forEach(function(b){h+='<div class="blk"><span class="tag" style="background:'+C[b[0]][1]+'">'+C[b[0]][0]+(x.b.length>1?' '+b[2]+'h':'')+'</span>'+b[1]+'</div>'});
-h+='<div class="q">Questões feitas <input type="number" min="0" data-q="'+x.id+'" data-k="0" value="'+q[0]+'"> Acertos <input type="number" min="0" data-q="'+x.id+'" data-k="1" value="'+q[1]+'"></div>'}
-h+='</div></div>'});
-var wd=days.filter(function(x){return x.w==cur}),n=wd.filter(function(x){return S.d[x.id]}).length;
-h+='<div class="tip">Esta semana: '+n+' de '+wd.length+' dias concluídos.</div>';
-var el=document.getElementById("plano");el.innerHTML=h;
-document.getElementById("ws").onchange=function(){cur=+this.value;renderPlano()};
-el.querySelectorAll("[data-d]").forEach(function(c){c.onchange=function(){S.d[this.dataset.d]=this.checked?1:0;save();renderPlano();prog()}});
-el.querySelectorAll("[data-q]").forEach(function(c){c.onchange=function(){var a=S.q[this.dataset.q]||["",""];a[+this.dataset.k]=this.value;S.q[this.dataset.q]=a;save()}})}
+ var h='<select id="ws">';for(var w=0;w<12;w++)h+='<option value="'+w+'"'+(w==cur?' selected':'')+'>'+wkLabel(w)+'</option>';h+='</select>';
+ h+='<div class="hint">'+(cur>=8?'Fase final: mais questões (1h15), menos teoria (45 min).':'Regra: 1h de teoria + 1h de questões em cada dia. Meta de acerto: 70% ou mais.')+'</div>';
+ days.filter(function(x){return x.w==cur}).forEach(function(x){
+  var q=S.q[x.id]||["",""],dn=S.d[x.id],ist=x.date.getTime()==today.getTime();
+  h+='<div class="card day'+(dn?' done':'')+(ist?' today':'')+'"><input type="checkbox" data-d="'+x.id+'"'+(dn?' checked':'')+'><div style="flex:1"><div class="dt">'+DOW[x.g]+' '+fd(x.date)+(ist?' · HOJE':'')+'</div>';
+  if(x.sp)h+='<div class="blk"><span class="tag" style="background:var(--s)">'+(x.g==0&&x.w==11?'PROVA':'SIMULADO')+'</span>'+x.sp+(x.simN>=0?'<div class="tip">Registre a nota na aba Simulados.</div>':'')+'</div>';
+  else{x.b.forEach(function(b){h+='<div class="blk"><span class="tag" style="background:'+C[b[0]][1]+'">'+C[b[0]][0]+(x.b.length>1?' '+b[2]+'h':'')+'</span>'+b[1]+'</div>'});
+   h+='<div class="q">Questões feitas <input type="number" min="0" data-q="'+x.id+'" data-k="0" value="'+q[0]+'"> Acertos <input type="number" min="0" data-q="'+x.id+'" data-k="1" value="'+q[1]+'"></div>'}
+  h+='</div></div>'});
+ var wd=days.filter(function(x){return x.w==cur}),n=wd.filter(function(x){return S.d[x.id]}).length;
+ h+='<div class="tip">Esta semana: '+n+' de '+wd.length+' dias concluídos.</div>';
+ var el=document.getElementById("plano");el.innerHTML=h;
+ document.getElementById("ws").onchange=function(){cur=+this.value;renderPlano()};
+ el.querySelectorAll("[data-d]").forEach(function(c){c.onchange=function(){S.d[this.dataset.d]=this.checked?1:0;save();renderPlano();prog()}});
+ el.querySelectorAll("[data-q]").forEach(function(c){c.onchange=function(){var a=S.q[this.dataset.q]||["",""];a[+this.dataset.k]=this.value;S.q[this.dataset.q]=a;save()}})}
 function renderSim(){
-var h='<div class="hint">Um simulado todo fim de semana (domingo; na semana 12, sábado). Cronometre 3h como na prova real e anote os acertos por matéria.</div><div class="card wrap"><table><tr><th>#</th><th>Data</th><th>Port<br>/10</th><th>Mat<br>/5</th><th>Info<br>/5</th><th>Esp<br>/20</th><th>Total</th></tr>';
-var sims=days.filter(function(x){return x.simN>=0}),ts=[];
-sims.forEach(function(x,n){var v=S.s[n]||["","","",""],t=0,f=0;v.forEach(function(z){if(z!==""){t+=+z;f=1}});
-var pc=Math.round(t/40*100);if(f)ts.push(pc);
-h+='<tr><td>'+(n+1)+'</td><td>'+fd(x.date)+'</td>';[10,5,5,20].forEach(function(m,j){h+='<td class="sim"><input type="number" min="0" max="'+m+'" data-s="'+n+'" data-j="'+j+'" value="'+v[j]+'"></td>'});
-h+='<td>'+(f?'<span class="'+(pc>=70?'good':'bad')+'">'+t+'/40<br>'+pc+'%</span>':'–')+'</td></tr>'});
-h+='</table></div>';
-if(ts.length)h+='<div class="card">Média: <b>'+Math.round(ts.reduce(function(a,b){return a+b})/ts.length)+'%</b> · Último: <b>'+ts[ts.length-1]+'%</b> · Meta: 70% (28 acertos)</div>';
-var el=document.getElementById("sim");el.innerHTML=h;
-el.querySelectorAll("input").forEach(function(c){c.onchange=function(){var a=S.s[this.dataset.s]||["","","",""],m=+this.max,v=this.value;if(v!==""&&+v>m)v=m;a[+this.dataset.j]=v;S.s[this.dataset.s]=a;save();renderSim()}})}
+ var h='<div class="hint">Um simulado todo fim de semana (domingo; na semana 12, sábado). Cronometre 3h como na prova real e anote os acertos por matéria.</div><div class="card wrap"><table><tr><th>#</th><th>Data</th><th>Port<br>/10</th><th>Mat<br>/5</th><th>Info<br>/5</th><th>Esp<br>/20</th><th>Total</th></tr>';
+ var sims=days.filter(function(x){return x.simN>=0}),ts=[];
+ sims.forEach(function(x,n){var v=S.s[n]||["","","",""],t=0,f=0;v.forEach(function(z){if(z!==""){t+=+z;f=1}});
+  var pc=Math.round(t/40*100);if(f)ts.push(pc);
+  h+='<tr><td>'+(n+1)+'</td><td>'+fd(x.date)+'</td>';[10,5,5,20].forEach(function(m,j){h+='<td class="sim"><input type="number" min="0" max="'+m+'" data-s="'+n+'" data-j="'+j+'" value="'+v[j]+'"></td>'});
+  h+='<td>'+(f?'<span class="'+(pc>=70?'good':'bad')+'">'+t+'/40<br>'+pc+'%</span>':'–')+'</td></tr>'});
+ h+='</table></div>';
+ if(ts.length)h+='<div class="card">Média: <b>'+Math.round(ts.reduce(function(a,b){return a+b})/ts.length)+'%</b> · Último: <b>'+ts[ts.length-1]+'%</b> · Meta: 70% (28 acertos)</div>';
+ var el=document.getElementById("sim");el.innerHTML=h;
+ el.querySelectorAll("input").forEach(function(c){c.onchange=function(){var a=S.s[this.dataset.s]||["","","",""],m=+this.max,v=this.value;if(v!==""&&+v>m)v=m;a[+this.dataset.j]=v;S.s[this.dataset.s]=a;save();renderSim()}})}
 function renderEd(){
-var h='<div class="hint">Tudo o que o edital cobra. Marque quando terminar a teoria e já tiver feito questões do assunto.</div>';
-["P","M","E","I"].forEach(function(k){h+='<div class="card sec"><h3 style="color:'+C[k][1]+'">'+C[k][0]+' ('+QN[k]+' questões)</h3>';
-ED[k].forEach(function(t,j){var id=k+j;h+='<label><input type="checkbox" data-e="'+id+'"'+(S.e[id]?' checked':'')+'>'+t+'</label>'});h+='</div>'});
-var el=document.getElementById("edital");el.innerHTML=h;
-el.querySelectorAll("[data-e]").forEach(function(c){c.onchange=function(){S.e[this.dataset.e]=this.checked?1:0;save()}})}
+ var h='<div class="hint">Tudo o que o edital cobra. Marque quando terminar a teoria e já tiver feito questões do assunto.</div>';
+ ["P","M","E","I"].forEach(function(k){h+='<div class="card sec"><h3 style="color:'+C[k][1]+'">'+C[k][0]+' ('+QN[k]+' questões)</h3>';
+  ED[k].forEach(function(t,j){var id=k+j;h+='<label><input type="checkbox" data-e="'+id+'"'+(S.e[id]?' checked':'')+'>'+t+'</label>'});h+='</div>'});
+ var el=document.getElementById("edital");el.innerHTML=h;
+ el.querySelectorAll("[data-e]").forEach(function(c){c.onchange=function(){S.e[this.dataset.e]=this.checked?1:0;save()}})}
 function prog(){var st=days.filter(function(x){return !x.sp});var n=st.filter(function(x){return S.d[x.id]}).length;
-document.getElementById("pb").style.width=Math.round(n/st.length*100)+"%";
-document.getElementById("pt").textContent=n+" de "+st.length+" dias de estudo concluídos ("+Math.round(n/st.length*100)+"%)"}
+ document.getElementById("pb").style.width=Math.round(n/st.length*100)+"%";
+ document.getElementById("pt").textContent=n+" de "+st.length+" dias de estudo concluídos ("+Math.round(n/st.length*100)+"%)"}
 C.O=["Revisão/Outros","var(--s)"];
 function fix(){S.lg=S.lg||{};S.er=S.er||[];S.cf=S.cf||{f:25,b:5,l:15}}fix();
 function nowD(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
@@ -123,44 +123,46 @@ function pSkip(){if(PT.m=="f")logMin(PT.sub,Math.floor(elapsed()/60));pNext(0);p
 function pReset(){if(PT.m=="f")logMin(PT.sub,Math.floor(elapsed()/60));PT.m="f";PT.run=0;PT.left=dur("f");ps();paint()}
 function paintTime(){var t=fmt(left()),el=document.getElementById("tm");if(el)el.textContent=t;document.title=(PT.run?t+" · ":"")+"Plano de Estudos"}
 function paint(){var el=document.getElementById("foco");if(!el)return;
-var ml={f:"Foco · ciclo "+(PT.n%4+1)+" de 4",b:"Pausa curta",l:"Pausa longa"}[PT.m],h='<div class="card" style="text-align:center"><div class="tip">'+ml+'</div><div id="tm" style="font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;color:'+(PT.m=="f"?'var(--ac)':'var(--ok)')+'">'+fmt(left())+'</div>';
-h+='<select id="psb">'+["P","M","E","I","O"].map(function(k){return'<option value="'+k+'"'+(PT.sub==k?' selected':'')+'>'+C[k][0]+'</option>'}).join("")+'</select>';
-h+='<div class="bk big" style="justify-content:center">'+(PT.run?'<button id="b1">⏸ Pausar</button>':'<button id="b1">▶ Iniciar</button>')+'<button id="b2">⏭ Pular</button><button id="b3">↺ Zerar</button></div>';
-h+='<div class="tip" style="margin-top:10px">Hoje: '+tmin(dk())+' min de foco (meta: 120)</div></div>';
-if(td&&td.b.length)h+='<div class="hint">Plano de hoje: '+td.b.map(function(b){return C[b[0]][0]+' – '+b[1]}).join(' | ')+'</div>';
-h+='<div class="card tip">Foco <input type="number" min="1" max="120" data-c="f" value="'+S.cf.f+'"> min · Pausa <input type="number" min="1" max="60" data-c="b" value="'+S.cf.b+'"> · Longa <input type="number" min="1" max="60" data-c="l" value="'+S.cf.l+'"><br>Após 4 focos vem a pausa longa. O tempo conta mesmo com a tela bloqueada e soma nas estatísticas por matéria.</div>';
-el.innerHTML=h;paintTime();
-document.getElementById("b1").onclick=function(){PT.run?pPause():pStart()};document.getElementById("b2").onclick=pSkip;document.getElementById("b3").onclick=pReset;
-document.getElementById("psb").onchange=function(){PT.sub=this.value;PT.set=1;ps()};
-el.querySelectorAll("[data-c]").forEach(function(c){c.onchange=function(){S.cf[this.dataset.c]=Math.max(1,+this.value||1);save();if(!PT.run){PT.left=dur(PT.m);ps();paint()}}})}
+ var ml={f:"Foco · ciclo "+(PT.n%4+1)+" de 4",b:"Pausa curta",l:"Pausa longa"}[PT.m],h='<div class="card" style="text-align:center"><div class="tip">'+ml+'</div><div id="tm" style="font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;color:'+(PT.m=="f"?'var(--ac)':'var(--ok)')+'">'+fmt(left())+'</div>';
+ h+='<select id="psb">'+["P","M","E","I","O"].map(function(k){return'<option value="'+k+'"'+(PT.sub==k?' selected':'')+'>'+C[k][0]+'</option>'}).join("")+'</select>';
+ h+='<div class="bk big" style="justify-content:center">'+(PT.run?'<button id="b1">⏸ Pausar</button>':'<button id="b1">▶ Iniciar</button>')+'<button id="b2">⏭ Pular</button><button id="b3">↺ Zerar</button></div>';
+ h+='<div class="tip" style="margin-top:10px">Hoje: '+tmin(dk())+' min de foco (meta: 120)</div></div>';
+ if(td&&td.b.length)h+='<div class="hint">Plano de hoje: '+td.b.map(function(b){return C[b[0]][0]+' – '+b[1]}).join(' | ')+'</div>';
+ h+='<div class="card tip">Foco <input type="number" min="1" max="120" data-c="f" value="'+S.cf.f+'"> min · Pausa <input type="number" min="1" max="60" data-c="b" value="'+S.cf.b+'"> · Longa <input type="number" min="1" max="60" data-c="l" value="'+S.cf.l+'"><br>Após 4 focos vem a pausa longa. O tempo conta mesmo com a tela bloqueada e soma nas estatísticas por matéria.</div>';
+ el.innerHTML=h;paintTime();
+ document.getElementById("b1").onclick=function(){PT.run?pPause():pStart()};document.getElementById("b2").onclick=pSkip;document.getElementById("b3").onclick=pReset;
+ document.getElementById("psb").onchange=function(){PT.sub=this.value;PT.set=1;ps()};
+ el.querySelectorAll("[data-c]").forEach(function(c){c.onchange=function(){S.cf[this.dataset.c]=Math.max(1,+this.value||1);save();if(!PT.run){PT.left=dur(PT.m);ps();paint()}}})}
 setInterval(function(){if(PT.run&&left()<=0)pDone();else paintTime()},500);
 function actv(d){if(tmin(dk(d))>0)return 1;var x=days.filter(function(y){return y.date.getTime()==d.getTime()})[0];return x&&S.d[x.id]}
 function pc(a,b){return b?Math.round(a/b*100)+"%":"–"}
 function renderProg(){var t0=nowD(),ex=Math.ceil((new Date(2027,1,21)-t0)/864e5),st=0,d=new Date(t0);if(!actv(d))d.setDate(d.getDate()-1);while(actv(d)&&st<400){st++;d.setDate(d.getDate()-1)}
-var sub={},tot=0;for(var k in S.lg)for(var s in S.lg[k]){sub[s]=(sub[s]||0)+S.lg[k][s];tot+=S.lg[k][s]}
-var qa={};days.forEach(function(x){var v=S.q[x.id];if(v&&x.b.length&&v[0]!==""&&v[1]!==""){var s=x.b[0][0];qa[s]=qa[s]||[0,0];qa[s][0]+=+v[0];qa[s][1]+=+v[1]}});
-var sa={P:[0,0],M:[0,0],I:[0,0],E:[0,0]},ord=["P","M","I","E"],mx=[10,5,5,20];
-for(var n in S.s)S.s[n].forEach(function(z,j){if(z!==""){sa[ord[j]][0]+=+z;sa[ord[j]][1]+=mx[j]}});
-var h='<div class="card" style="display:flex;text-align:center"><div style="flex:1"><b style="font-size:24px">'+Math.max(0,ex)+'</b><div class="tip">dias p/ prova</div></div><div style="flex:1"><b style="font-size:24px">'+st+'🔥</b><div class="tip">dias seguidos</div></div><div style="flex:1"><b style="font-size:24px">'+(tot/60).toFixed(1)+'h</b><div class="tip">de foco total</div></div></div>';
-var bars="";for(var i=6;i>=0;i--){var dd=nowD();dd.setDate(dd.getDate()-i);var m=tmin(dk(dd));bars+='<div style="flex:1;text-align:center"><div style="height:80px;display:flex;align-items:flex-end"><div style="width:100%;background:'+(m>=120?'var(--ok)':'var(--ac)')+';height:'+Math.min(100,m/1.2)+'%;min-height:'+(m?2:0)+'px;border-radius:4px 4px 0 0"></div></div><div class="tip">'+DOW[dd.getDay()]+'<br>'+m+'m</div></div>'}
-h+='<div class="card"><b>Últimos 7 dias</b> <span class="tip">(verde = meta de 2h)</span><div style="display:flex;gap:4px;margin-top:8px">'+bars+'</div></div>';
-h+='<div class="card wrap"><table><tr><th style="text-align:left">Matéria</th><th>Foco</th><th>Acerto nas questões</th><th>Acerto nos simulados</th></tr>';
-["P","M","E","I"].forEach(function(k){var q=qa[k]||[0,0];h+='<tr><td style="text-align:left"><span class="tag" style="background:'+C[k][1]+'">'+C[k][0]+'</span></td><td>'+Math.round((sub[k]||0)/6)/10+'h</td><td>'+pc(q[1],q[0])+'</td><td>'+pc(sa[k][0],sa[k][1])+'</td></tr>'});
-h+='</table></div><div class="tip">Matérias abaixo de 70% merecem mais tempo no Pomodoro.</div>';
-document.getElementById("prog").innerHTML=h}
+ var sub={},tot=0;for(var k in S.lg)for(var s in S.lg[k]){sub[s]=(sub[s]||0)+S.lg[k][s];tot+=S.lg[k][s]}
+ var qa={};days.forEach(function(x){var v=S.q[x.id];if(v&&x.b.length&&v[0]!==""&&v[1]!==""){var s=x.b[0][0];qa[s]=qa[s]||[0,0];qa[s][0]+=+v[0];qa[s][1]+=+v[1]}});
+ var sa={P:[0,0],M:[0,0],I:[0,0],E:[0,0]},ord=["P","M","I","E"],mx=[10,5,5,20];
+ for(var n in S.s)S.s[n].forEach(function(z,j){if(z!==""){sa[ord[j]][0]+=+z;sa[ord[j]][1]+=mx[j]}});
+ var h='<div class="card" style="display:flex;text-align:center"><div style="flex:1"><b style="font-size:24px">'+Math.max(0,ex)+'</b><div class="tip">dias p/ prova</div></div><div style="flex:1"><b style="font-size:24px">'+st+'🔥</b><div class="tip">dias seguidos</div></div><div style="flex:1"><b style="font-size:24px">'+(tot/60).toFixed(1)+'h</b><div class="tip">de foco total</div></div></div>';
+ var bars="";for(var i=6;i>=0;i--){var dd=nowD();dd.setDate(dd.getDate()-i);var m=tmin(dk(dd));bars+='<div style="flex:1;text-align:center"><div style="height:80px;display:flex;align-items:flex-end"><div style="width:100%;background:'+(m>=120?'var(--ok)':'var(--ac)')+';height:'+Math.min(100,m/1.2)+'%;min-height:'+(m?2:0)+'px;border-radius:4px 4px 0 0"></div></div><div class="tip">'+DOW[dd.getDay()]+'<br>'+m+'m</div></div>'}
+ h+='<div class="card"><b>Últimos 7 dias</b> <span class="tip">(verde = meta de 2h)</span><div style="display:flex;gap:4px;margin-top:8px">'+bars+'</div></div>';
+ h+='<div class="card wrap"><table><tr><th style="text-align:left">Matéria</th><th>Foco</th><th>Acerto nas questões</th><th>Acerto nos simulados</th></tr>';
+ ["P","M","E","I"].forEach(function(k){var q=qa[k]||[0,0];h+='<tr><td style="text-align:left"><span class="tag" style="background:'+C[k][1]+'">'+C[k][0]+'</span></td><td>'+Math.round((sub[k]||0)/6)/10+'h</td><td>'+pc(q[1],q[0])+'</td><td>'+pc(sa[k][0],sa[k][1])+'</td></tr>'});
+ h+='</table></div><div class="tip">Matérias abaixo de 70% merecem mais tempo no Pomodoro.</div>';
+ document.getElementById("prog").innerHTML=h}
 function renderErr(){var h='<div class="card"><select id="em">'+["P","M","E","I"].map(function(k){return'<option value="'+k+'">'+C[k][0]+'</option>'}).join("")+'</select><input id="ea" placeholder="Assunto (ex.: crase antes de pronome)" style="width:100%;padding:8px;margin-bottom:8px;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px"><select id="ew"><option>Não sabia</option><option>Li errado</option><option>Confundi</option></select><input id="er" placeholder="Regra certa" style="width:100%;padding:8px;margin-bottom:8px;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px"><div class="bk"><button id="eb">+ Adicionar erro</button></div></div>';
-var pend=S.er.filter(function(e){return!e.r}).length;h+='<div class="tip" style="margin-bottom:8px">'+S.er.length+' erros anotados · '+pend+' para refazer (refaça no domingo)</div>';
-S.er.map(function(e,i){return[e,i]}).reverse().forEach(function(p){var e=p[0],i=p[1];h+='<div class="card day'+(e.r?' done':'')+'"><input type="checkbox" data-r="'+i+'"'+(e.r?' checked':'')+'><div style="flex:1"><div class="dt">'+e.dt+' · '+C[e.m][0]+' · '+e.w+'</div><b>'+e.a+'</b><div class="tip">'+e.g+'</div></div><button data-x="'+i+'" style="border:0;background:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button></div>'});
-var el=document.getElementById("err");el.innerHTML=h;
-document.getElementById("eb").onclick=function(){var a=document.getElementById("ea").value.trim();if(!a)return;S.er.push({dt:fd(new Date()),m:document.getElementById("em").value,a:a.replace(/</g,"&lt;"),w:document.getElementById("ew").value,g:document.getElementById("er").value.replace(/</g,"&lt;"),r:0});save();renderErr()};
-el.querySelectorAll("[data-r]").forEach(function(c){c.onchange=function(){S.er[+this.dataset.r].r=this.checked?1:0;save();renderErr()}});
-el.querySelectorAll("[data-x]").forEach(function(c){c.onclick=function(){if(confirm("Apagar este erro?")){S.er.splice(+this.dataset.x,1);save();renderErr()}}})}
+ var pend=S.er.filter(function(e){return!e.r}).length;h+='<div class="tip" style="margin-bottom:8px">'+S.er.length+' erros anotados · '+pend+' para refazer (refaça no domingo)</div>';
+ S.er.map(function(e,i){return[e,i]}).reverse().forEach(function(p){var e=p[0],i=p[1];h+='<div class="card day'+(e.r?' done':'')+'"><input type="checkbox" data-r="'+i+'"'+(e.r?' checked':'')+'><div style="flex:1"><div class="dt">'+e.dt+' · '+C[e.m][0]+' · '+e.w+'</div><b>'+e.a+'</b><div class="tip">'+e.g+'</div></div><button data-x="'+i+'" style="border:0;background:none;color:var(--mu);font-size:18px;cursor:pointer">✕</button></div>'});
+ var el=document.getElementById("err");el.innerHTML=h;
+ document.getElementById("eb").onclick=function(){var a=document.getElementById("ea").value.trim();if(!a)return;S.er.push({dt:fd(new Date()),m:document.getElementById("em").value,a:a.replace(/</g,"&lt;"),w:document.getElementById("ew").value,g:document.getElementById("er").value.replace(/</g,"&lt;"),r:0});save();renderErr()};
+ el.querySelectorAll("[data-r]").forEach(function(c){c.onchange=function(){S.er[+this.dataset.r].r=this.checked?1:0;save();renderErr()}});
+ el.querySelectorAll("[data-x]").forEach(function(c){c.onclick=function(){if(confirm("Apagar este erro?")){S.er.splice(+this.dataset.x,1);save();renderErr()}}})}
 function renderAll(){renderPlano();renderSim();renderEd();renderProg();renderErr();paint();prog()}
 var R={plano:renderPlano,foco:paint,prog:renderProg,sim:renderSim,err:renderErr,edital:renderEd};
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(o){o.classList.toggle("on",o==b)});for(var t in R)document.getElementById(t).hidden=t!=b.dataset.t;R[b.dataset.t]()}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)paintTime()});
 renderPlano();prog();paint();
+
 document.getElementById("ex").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="progresso-plano-estudos.json";a.click()};
 document.getElementById("im").onclick=function(){document.getElementById("fi").click()};
 document.getElementById("fi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o&&o.d){S=o;fix();save();renderAll();alert("Backup importado!")}else alert("Arquivo inválido.")}catch(e){alert("Arquivo inválido.")}};r.readAsText(f)};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script></body></html>
